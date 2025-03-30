@@ -1,0 +1,5 @@
+package com.tcf.orderservice.controller;
+
+public class OrderController {
+
+}

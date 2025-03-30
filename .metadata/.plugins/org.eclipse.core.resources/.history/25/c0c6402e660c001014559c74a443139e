@@ -1,0 +1,25 @@
+package com.tcf.apigateway.filters;
+
+import org.springframework.cloud.gateway.filter.GlobalFilter;
+import org.springframework.core.annotation.Order;
+import org.springframework.stereotype.Component;
+import reactor.core.publisher.Mono;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+@Component
+@Order(1)
+public class GlobalFilters {
+    
+    private static final Logger logger = LoggerFactory.getLogger(GlobalFilters.class);
+
+    public GlobalFilter logFilter() {
+        return (exchange, chain) -> {
+            logger.info("Incoming request: {}", exchange.getRequest().getURI());
+            
+            return chain.filter(exchange).then(Mono.fromRunnable(() -> {
+                logger.info("Outgoing response: {}", exchange.getResponse().getStatusCode());
+            }));
+        };
+    }
+}

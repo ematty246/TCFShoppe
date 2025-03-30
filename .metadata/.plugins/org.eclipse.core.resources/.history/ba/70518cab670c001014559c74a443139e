@@ -1,0 +1,21 @@
+server:
+  port: 8080  # API Gateway runs on port 8080
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://localhost:8081  # Microservice running on 8081
+          predicates:
+            - Path=/users/**
+          filters:
+            - AddRequestHeader=X-Gateway, SpringCloud
+        
+        - id: order-service
+          uri: http://localhost:8082  # Microservice running on 8082
+          predicates:
+            - Path=/orders/**
+#          filters:
+#            - AddRequestHeader=Order-Request, OrderServiceGateway
+#            - AddResponseHeader=Order-Response, GatewayResponse

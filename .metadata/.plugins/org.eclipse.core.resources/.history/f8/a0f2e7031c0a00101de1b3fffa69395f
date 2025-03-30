@@ -1,0 +1,5 @@
+package com.tcf.apigateway.filters;
+
+public class JwtAuthenticationFilter {
+
+}
